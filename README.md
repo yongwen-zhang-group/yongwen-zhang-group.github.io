@@ -1,6 +1,6 @@
 # 课题组英文主页
 
-Yongwen Zhang (张永文) Research Group 的英文主页使用免费的 GitHub Pages 托管。网站地址为 [zhangyongwen77.github.io](https://zhangyongwen77.github.io/)。
+Yongwen Zhang (张永文) Research Group 的英文主页使用免费的 GitHub Pages 托管。网站地址为 [yongwen-zhang-group.github.io](https://yongwen-zhang-group.github.io/)。
 
 ## 查看页面
 
@@ -37,6 +37,6 @@ People 先展示负责人张永文的报告现场照和简介。Group Members �
 1. 修改本地 `content` 中的资料或 `assets` 中的图片。
 2. 在项目目录中运行 `python3 scripts/build.py`，随后用浏览器打开 `index.html` 预览。
 3. 在 GitHub Desktop 的 **Changes** 中核对资料、图片和生成的网页，填写改动说明，点击 **Commit to main**。
-4. 点击 **Push origin**，等待 GitHub Pages 发布后打开 [课题组主页](https://zhangyongwen77.github.io/) 核对更新。
+4. 点击 **Push origin**，等待 GitHub Pages 发布后打开 [课题组主页](https://yongwen-zhang-group.github.io/) 核对更新。
 
-仓库名称为 `zhangyongwen77.github.io`。发布来源设置在 **Settings → Pages** 中，使用 **Deploy from a branch → main → /(root)**。发布记录可在仓库的 **Actions** 中查看。[GitHub Pages 发布文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+网站由课题组组织的[主页仓库](https://github.com/yongwen-zhang-group/yongwen-zhang-group.github.io)发布。在仓库的 **Settings → Pages** 中选择 **Deploy from a branch → main → /(root)**。发布记录可在 **Actions** 中查看。[GitHub Pages 发布文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
