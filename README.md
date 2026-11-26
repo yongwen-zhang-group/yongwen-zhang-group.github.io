@@ -18,7 +18,7 @@ People 先展示负责人张永文的报告现场照和简介。Group Members �
 - `research`：研究方向列表，每项包含 `title` 和 `description`，可在 `figure` 中填写配图、图注和来源。
 - `people`：成员列表，按数组顺序展示。每项包含 `name`（英文姓名）、`name_native`（中文姓名记录）、`role`、`bio` 和 `image`（本地照片路径）。需要展示学校主页链接时填写 `profile_url`。照片不可用时显示姓名首字母。
 - `image_crop`：可选照片取景范围。张永文的报告现场照采用方形取景，保留双手、遥控器和麦克风。
-- `students` 中的学生按录入顺序显示。`role` 记录培养阶段，`start_year` 记录入学年，`bio` 记录研究方向。`alumni` 中的 `cohorts` 记录各阶段的入学年。
+- `students` 中的学生按录入顺序显示。`role` 记录培养阶段，`start_year` 记录入学年，`bio` 记录研究方向。`alumni` 每人列一条，`degree` 和 `graduation_year` 分别记录在组内取得的最高学位和该学位的毕业年份。
 - 首页 Publications 栏按年份倒序直接展示全部论文。每篇论文只需在 `content/publications.json` 中录入一次，字段为 `title`、`authors`（按署名顺序）、`journal`、`year`、`volume`、`locator`（页码或文章号）和 `doi`。仅在线发表时可将卷、页留空。`corresponding_authors` 记录通讯作者姓名，与 `authors` 的拼写一致。`correspondence_source` 保存核验链接或作者确认记录。网页自动为每位通讯作者加上星号。
 - `news` 保存组内活动、来访或研究动态，按日期倒序显示。每条填写 `date`（YYYY-MM-DD）、英文标题 `title` 和简述 `text`。可选的 `url` 将标题链接到论文或活动网页。可用 `figure` 添加新闻配图、替代文本、来源和原尺寸图片链接。
 - `opportunities`：招生、招聘和合作信息。

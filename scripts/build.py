@@ -106,7 +106,8 @@ if students:
 alumni_section = ""
 if data.get("alumni"):
     rows = "".join(
-        f'<li><span>{esc(person["name"])}</span><small>{esc(person["cohorts"])}</small></li>'
+        f'<li><span>{esc(person["name"])}</span>'
+        f'<small>{esc(person["degree"])}, {int(person["graduation_year"])}</small></li>'
         for person in data["alumni"]
     )
     alumni_section = (

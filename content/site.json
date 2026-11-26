@@ -145,12 +145,13 @@
     }
   ],
   "alumni": [
-    {"name": "Yuan Chen", "cohorts": "PhD (2022 cohort) · Master’s (2020 cohort)"},
-    {"name": "Ping Yu", "cohorts": "Master’s (2020 cohort)"},
-    {"name": "Yifan Cheng", "cohorts": "Master’s (2021 cohort)"},
-    {"name": "Haoyuan Zhang", "cohorts": "Master’s (2021 cohort)"},
-    {"name": "Siqiu Liu", "cohorts": "Master’s (2022 cohort)"},
-    {"name": "Yixin Li", "cohorts": "Master’s (2023 cohort)"}
+    {"name": "Yuan Chen", "degree": "PhD", "graduation_year": 2026},
+    {"name": "Ping Yu", "degree": "Master’s", "graduation_year": 2023},
+    {"name": "Haiming Kuai", "degree": "Master’s", "graduation_year": 2023},
+    {"name": "Yifan Cheng", "degree": "Master’s", "graduation_year": 2024},
+    {"name": "Haoyuan Zhang", "degree": "Master’s", "graduation_year": 2024},
+    {"name": "Siqiu Liu", "degree": "Master’s", "graduation_year": 2025},
+    {"name": "Yixin Li", "degree": "Master’s", "graduation_year": 2026}
   ],
   "news": [
     {
