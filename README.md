@@ -4,7 +4,7 @@ Yongwen Zhang (张永文) Research Group 的英文主页使用免费的 GitHub P
 
 ## 查看页面
 
-直接用浏览器打开 `index.html`，或打开 `publications.html` 查看按年份排列的论文目录。网页没有外部字体、脚本或图片依赖，可离线查看。
+Open `index.html` for the homepage, `publications.html` to browse papers by year, or `news.html` for the complete news archive. All three pages work offline.
 
 ## 更新内容
 
@@ -19,12 +19,12 @@ People 先展示负责人张永文的报告现场照和简介。Group Members �
 - `people`：成员列表，按数组顺序展示。每项包含 `name`（英文姓名）、`name_native`（中文姓名记录）、`role`、`bio` 和 `image`（本地照片路径）。需要展示学校主页链接时填写 `profile_url`。照片不可用时显示姓名首字母。
 - `image_crop`：可选照片取景范围。张永文的报告现场照采用方形取景，保留双手、遥控器和麦克风。
 - `students` 中的学生按录入顺序显示。`role` 记录培养阶段，`start_year` 记录入学年，`bio` 记录研究方向。`alumni` 每人列一条，`degree` 和 `graduation_year` 分别记录在组内取得的最高学位和该学位的毕业年份。
-- 首页 Publications 栏按年份倒序直接展示全部论文。每篇论文只需在 `content/publications.json` 中录入一次，字段为 `title`、`authors`（按署名顺序）、`journal`、`year`、`volume`、`locator`（页码或文章号）和 `doi`。仅在线发表时可将卷、页留空。`corresponding_authors` 记录通讯作者姓名，与 `authors` 的拼写一致。`correspondence_source` 保存核验链接或作者确认记录。网页自动为每位通讯作者加上星号。
-- `news` 保存组内活动、来访或研究动态，按日期倒序显示。每条填写 `date`（YYYY-MM-DD）、英文标题 `title` 和简述 `text`。可选的 `url` 将标题链接到论文或活动网页。可用 `figure` 添加新闻配图、替代文本、来源和原尺寸图片链接。
+- **Publications.** The homepage and publication directory initially show the most recent year in `content/publications.json`. Select a year to read or share that year's list. Enter each paper once with its `title`, `authors` in byline order, `journal`, `year`, `volume`, `locator` (pages or article number), and `doi`. Volume and pages may be blank for online-first articles. Use the exact byline spelling in `corresponding_authors` to mark those authors with an asterisk. Keep the verification link or author confirmation in `correspondence_source`.
+- **News.** Add each update once to `news` in `content/site.json`, with a `date` (YYYY-MM-DD or YYYY-MM), an English `title`, and optional `text`. The homepage and archive show the latest update. Select **Earlier news** to expand older entries, grouped by year with the newest first. Use `figure` for one image or `figures` for a set of photos. Give each image a `preview` path, dimensions, `alt` text and a `caption`. Optional fields include `full` for a larger image, `source` for the credit link, and `url` on the news item for a linked headline.
 - `opportunities`：招生、招聘和合作信息。
 - `email` 为联系邮箱，`address` 可按顺序填写多个单位地址。重点实验室的英文名采用[昆明理工大学理学院的署名格式](https://lxy.kust.edu.cn/info/1151/2522.htm)。
 
-更新资料后运行 `python3 scripts/build.py`，重新生成首页与论文目录。也可以把资料交给 Codex 来更新。日常发布的是生成后的 `index.html`、`publications.html` 和 `assets`，不需要让访问者运行 Python。
+Run `python3 scripts/build.py` after editing the content or templates. Publish the generated `index.html`, `publications.html`, `news.html` and the `assets` directory. Visitors do not need Python.
 
 正式发布使用 `"preview": false`。如需仅在本地审阅草稿，可临时改为 `true` 并生成预览，定稿后恢复 `false` 再生成发布文件。
 

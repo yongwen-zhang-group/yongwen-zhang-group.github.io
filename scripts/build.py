@@ -149,39 +149,78 @@ citations_by_year = {
     year: "".join(citation(paper) for paper in entries)
     for year, entries in groupby(papers, key=lambda paper: paper["year"])
 }
-year_links = " ".join(f'<a href="#year-{year}">{year}</a>' for year in citations_by_year)
+year_links = " ".join(
+    f'<a href="#year-{year}" aria-controls="year-{year}">{year}</a>'
+    for year in citations_by_year
+)
 
 
 def year_sections(heading_tag):
     return "\n".join(
-        f'<section class="bibliography-year" aria-labelledby="year-{year}">'
-        f'<{heading_tag} class="year-title" id="year-{year}">{year}</{heading_tag}>'
+        f'<section class="bibliography-year" id="year-{year}" aria-labelledby="year-title-{year}">'
+        f'<{heading_tag} class="year-title" id="year-title-{year}">{year}</{heading_tag}>'
         f'<ol class="citations">{items}</ol></section>'
         for year, items in citations_by_year.items()
     )
 
 
-def news_item(item):
-    published = date.fromisoformat(item["date"])
-    title = link(item["url"], item["title"]) if item.get("url") else esc(item["title"])
-    figure = item.get("figure")
-    illustration = ""
-    if figure:
-        illustration = (
-            '<figure class="news-figure">'
-            f'<a href="{esc(figure["full"])}" aria-label="View full-size figure for {esc(item["title"])}">'
-            f'<img src="{esc(figure["preview"])}" alt="{esc(figure["alt"])}" '
-            f'width="{int(figure["width"])}" height="{int(figure["height"])}" loading="lazy" decoding="async"></a>'
-            f'<figcaption>{link(figure["source"], figure["caption"])}</figcaption></figure>'
-        )
+def news_figure(figure):
+    width, height = int(figure["width"]), int(figure["height"])
+    caption = link(figure["source"], figure["caption"]) if figure.get("source") else esc(figure["caption"])
+    full_size = figure.get("full", figure["preview"])
     return (
-        f'<article class="news-item">{illustration}<div class="news-copy"><time datetime="{published.isoformat()}">'
-        f'{published.day} {published:%B %Y}</time><h3>{title}</h3>'
-        f'<p>{esc(item["text"])}</p></div></article>'
+        f'<figure class="news-figure" style="--photo-ratio:{width / height:.4f}">'
+        f'<a href="{esc(full_size)}" aria-label="Enlarge image: {esc(figure["alt"])}">'
+        f'<img src="{esc(figure["preview"])}" alt="{esc(figure["alt"])}" '
+        f'width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
+        f'<figcaption>{caption}</figcaption></figure>'
     )
 
 
-news = "".join(news_item(item) for item in sorted(data["news"], key=lambda n: n["date"], reverse=True))
+def news_item(item, heading):
+    when = item["date"]
+    if len(when) == 7:
+        date_label = date.fromisoformat(when + "-01").strftime("%B %Y")
+    else:
+        published = date.fromisoformat(when)
+        date_label = f"{published.day} {published:%B %Y}"
+    title = link(item["url"], item["title"]) if item.get("url") else esc(item["title"])
+    body = f'<p>{esc(item["text"])}</p>' if item.get("text") else ""
+    figures = item.get("figures", [])
+    if item.get("figure"):
+        figures = [item["figure"], *figures]
+    illustration = "".join(news_figure(figure) for figure in figures)
+    if len(figures) > 1:
+        illustration = f'<div class="news-photos">{illustration}</div>'
+    return (
+        f'<article class="news-item">{illustration}<div class="news-copy"><time datetime="{esc(when)}">'
+        f'{date_label}</time><{heading} class="news-headline">{title}</{heading}>{body}</div></article>'
+    )
+
+
+news = sorted(data["news"], key=lambda item: item["date"], reverse=True)
+
+
+def render_news(heading, story_heading):
+    if not news:
+        return '<p>Group activities and research updates will appear here.</p>'
+    latest = news_item(news[0], heading)
+    if len(news) == 1:
+        return latest
+
+    years = []
+    for year, entries in groupby(news[1:], key=lambda item: int(item["date"][:4])):
+        stories = "".join(news_item(item, story_heading) for item in entries)
+        years.append(
+            f'<section class="news-year" aria-labelledby="news-{year}">'
+            f'<{heading} class="news-year-heading" id="news-{year}">{year}</{heading}>{stories}</section>'
+        )
+    return (
+        latest + '<details class="earlier-news"><summary>Earlier news</summary>'
+        f'<div id="past-news">{"".join(years)}</div></details>'
+    )
+
+
 contact = ""
 if data["email"]:
     contact += f'<a class="contact-link" href="mailto:{esc(data["email"])}">{esc(data["email"])} <span aria-hidden="true">↗</span></a>'
@@ -204,7 +243,9 @@ replacements = {
     "STUDENTS": student_section,
     "ALUMNI": alumni_section,
     "YEAR_LINKS": year_links,
-    "NEWS_ITEMS": news or '<p>Group activities and research updates will appear here.</p>',
+    "HOMEPAGE_NEWS": render_news("h3", "h4"),
+    "NEWS_ARCHIVE_LINK": '<a class="text-link" href="news.html#past-news">News archive <span aria-hidden="true">→</span></a>' if len(news) > 1 else "",
+    "NEWS_ARCHIVE": render_news("h2", "h3"),
     "OPPORTUNITIES": esc(data["opportunities"]),
     "CONTACT": contact,
     "ROBOTS": '<meta name="robots" content="noindex, nofollow">' if preview else "",
@@ -213,6 +254,7 @@ replacements = {
 for template, filename, year_heading in (
     ("page.html.tmpl", "index.html", "h3"),
     ("publications.html", "publications.html", "h2"),
+    ("news.html", "news.html", "h2"),
 ):
     page = (ROOT / "scripts" / template).read_text(encoding="utf-8")
     page = page.replace("{{YEAR_SECTIONS}}", year_sections(year_heading))

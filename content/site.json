@@ -155,6 +155,27 @@
   ],
   "news": [
     {
+      "date": "2026-10-19",
+      "title": "Yosef Ashkenazy visits the group in Kunming",
+      "text": "Professor Yosef Ashkenazy of Ben-Gurion University of the Negev visited our group at Kunming University of Science and Technology from 15 to 19 October 2026. In his seminar, “Ice and ocean dynamics of Jupiter’s moon Europa,” he presented joint work with Eli Tziperman on how Europa’s ice shell interacts with the ocean beneath it. We also discussed the group’s ongoing research, including our work on earthquakes.",
+      "figures": [
+        {
+          "preview": "assets/news-ashkenazy-europa-seminar.jpg",
+          "width": 1705,
+          "height": 1279,
+          "alt": "Speaker beside the title slide showing Europa, with Yosef Ashkenazy and Eli Tziperman listed as authors.",
+          "caption": "Ashkenazy presenting the Europa seminar."
+        },
+        {
+          "preview": "assets/news-ashkenazy-group-discussion.jpg",
+          "width": 1280,
+          "height": 1707,
+          "alt": "Group members and their guest point to plots on a shared screen.",
+          "caption": "Research discussion with Ashkenazy."
+        }
+      ]
+    },
+    {
       "date": "2026-09-01",
       "title": "What can Earth system science and complex systems science learn from each other?",
       "text": "In a perspective in Fundamental Research, Yongwen Zhang, Deliang Chen and Jingfang Fan trace a two-way exchange through the idea of emergence. Concepts such as phase transitions help explain how abrupt changes can arise on Earth. In turn, observations of how Earth responds to disturbances suggest new directions for the theory of systems far from equilibrium.",
@@ -168,6 +189,71 @@
         "caption": "Figure 1 from Zhang, Chen & Fan (2026).",
         "source": "https://sss.bnu.edu.cn/sxwzx/cgsd/baedcfd6e5794ac796046c6e4a54a356.htm"
       }
+    },
+    {
+      "date": "2026-08-04",
+      "title": "Polar vortex lecture at Tsinghua’s International Summer School",
+      "text": "Yongwen Zhang gave a lecture at the 2026 International Summer School: Complex Systems in the Earth System, a two-week program held at Tsinghua University’s Department of Earth System Science in Beijing. His lecture, “Nonequilibrium Phase Transition in the Polar Vortex: A Complex-Systems Perspective,” explored how planetary waves interact with the winds that circle the pole in winter.",
+      "figures": [
+        {
+          "preview": "assets/news-tsinghua-polar-vortex-preview.jpg",
+          "full": "assets/news-tsinghua-polar-vortex-lecture.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Yongwen Zhang speaking beside a projected diagram of the winter polar vortex.",
+          "caption": "Zhang introducing the winter polar vortex."
+        },
+        {
+          "preview": "assets/news-tsinghua-summer-school.jpg",
+          "width": 1440,
+          "height": 1080,
+          "alt": "The summer school screen displays the theme “Complex Systems in the Earth System” and the location, Beijing.",
+          "caption": "The 2026 summer school in Beijing."
+        }
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Workshop on biosphere–atmosphere coupling and field visit to Xishuangbanna",
+      "text": "Our group’s activities from 7 to 11 July 2026 began in Kunming, where we hosted the workshop “Biosphere-Atmosphere Coupling and Feedbacks: A Complex Systems Perspective.” After the workshop, we visited Xishuangbanna Tropical Botanical Garden for field observations and discussions with researchers at the garden.",
+      "figures": [
+        {
+          "preview": "assets/news-biosphere-workshop-kunming-preview.jpg",
+          "full": "assets/news-biosphere-workshop-kunming.jpg",
+          "width": 960,
+          "height": 629,
+          "alt": "Workshop participants pose outside the science building in Kunming beneath a banner with the workshop title.",
+          "caption": "Workshop participants in Kunming on 7 July."
+        },
+        {
+          "preview": "assets/news-biosphere-workshop-field-visit-preview.jpg",
+          "full": "assets/news-biosphere-workshop-field-visit.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Researchers sit around a meeting table at the botanical garden, with a welcome slide on screen.",
+          "caption": "Research discussion at Xishuangbanna Tropical Botanical Garden."
+        }
+      ]
+    },
+    {
+      "date": "2026-06",
+      "title": "Congratulations to Yixin Li on earning a master’s degree and to Yuan Chen on earning a PhD!",
+      "figures": [
+        {
+          "preview": "assets/news-graduation-2026-ceremony.jpg",
+          "width": 1050,
+          "height": 1400,
+          "alt": "Two people in academic gowns hold bouquets outside a university building.",
+          "caption": "Graduation day"
+        },
+        {
+          "preview": "assets/news-graduation-2026-defense.jpg",
+          "width": 1049,
+          "height": 1400,
+          "alt": "Two people pose with flowers beneath a doctoral thesis defense banner.",
+          "caption": "Doctoral thesis defense"
+        }
+      ]
     }
   ],
   "opportunities": "We welcome applications from prospective master’s students, PhD students and postdoctoral researchers. For applications or research collaborations, email Yongwen Zhang with a brief introduction and the questions you would like to explore.",
