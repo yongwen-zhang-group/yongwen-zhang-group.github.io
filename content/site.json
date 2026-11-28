@@ -254,6 +254,20 @@
           "caption": "Doctoral thesis defense"
         }
       ]
+    },
+    {
+      "date": "2026-02-03",
+      "title": "Anthropogenic fingerprints in global synchronization networks of high aerosol pollution events",
+      "text": "By comparing the timing of extreme aerosol pollution events, we found that links between high-emission regions and areas downwind strengthened, especially in the Northern Hemisphere. Rossby waves helped synchronize distant events, and the strongest long-range connections shifted from North America and Europe toward Central and East Asia. Human emissions drove the long-term changes, while major volcanic eruptions briefly strengthened synchronization worldwide.",
+      "url": "https://doi.org/10.1038/s43247-025-03141-z",
+      "figure": {
+        "preview": "assets/news-aerosol-synchronization-fig1.png",
+        "width": 1986,
+        "height": 1503,
+        "alt": "A world map and two aerosol time series show how extreme events are identified. Plots of their timing distinguish symmetric and directional links in the network.",
+        "caption": "Figure 1. Building a network from the timing of extreme aerosol pollution events. Zhao et al. (2026), CC BY-NC-ND 4.0.",
+        "source": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
     }
   ],
   "opportunities": "We welcome applications from prospective master’s students, PhD students and postdoctoral researchers. For applications or research collaborations, email Yongwen Zhang with a brief introduction and the questions you would like to explore.",

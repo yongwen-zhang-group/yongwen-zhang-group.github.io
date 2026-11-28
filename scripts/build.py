@@ -96,10 +96,10 @@ if not member_cards and not students:
 
 student_section = ""
 if students:
-    student_cards = "".join(render_person(person, heading="h5") for person in students)
+    student_cards = "".join(render_person(person) for person in students)
     student_section = (
-        '<section class="student-roster" id="students" aria-labelledby="current-students-title">'
-        '<h4 id="current-students-title">Graduate Students</h4>'
+        '<section class="member-category" id="students" aria-labelledby="current-students-title">'
+        '<h3 id="current-students-title">Graduate Students</h3>'
         f'<div class="students-grid">{student_cards}</div></section>'
     )
 
@@ -111,7 +111,7 @@ if data.get("alumni"):
         for person in data["alumni"]
     )
     alumni_section = (
-        '<section class="students-section" id="alumni" aria-labelledby="alumni-title">'
+        '<section class="member-category" id="alumni" aria-labelledby="alumni-title">'
         f'<h3 id="alumni-title">Alumni</h3><ul class="alumni-list">{rows}</ul></section>'
     )
 

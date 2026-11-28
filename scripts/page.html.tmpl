@@ -46,12 +46,17 @@
       <div class="wrap">
         <div class="section-title-row"><h2 id="people-title">People</h2></div>
         <div class="people-grid">{{PEOPLE}}</div>
-        <section class="students-section" id="group-members" aria-labelledby="students-title">
-          <h3 id="students-title">Group Members</h3>
-          <div class="students-grid">{{MEMBERS}}</div>
-          {{STUDENTS}}
-        </section>
-        {{ALUMNI}}
+        <details class="member-directory">
+          <summary>Group Members</summary>
+          <div id="group-members">
+            <section class="member-category" aria-labelledby="students-title">
+              <h3 id="students-title">Faculty</h3>
+              <div class="students-grid">{{MEMBERS}}</div>
+            </section>
+            {{STUDENTS}}
+            {{ALUMNI}}
+          </div>
+        </details>
       </div>
     </section>
     <section class="section wrap news-section" id="news" aria-labelledby="news-title">

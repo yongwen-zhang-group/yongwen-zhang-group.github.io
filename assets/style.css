@@ -106,8 +106,13 @@
   font: 400 14px/1.4 var(--sans);
   color: var(--muted);
 }
-.student-roster { margin-top: 40px; }
-.student-roster > h4 {
+.member-directory {
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid #cbd4c6;
+}
+.member-category { margin-top: 40px; }
+.member-category:first-child { margin-top: 16px; }
+.member-category > h3 {
   margin: 0 0 22px;
   font: 400 24px/1.2 var(--serif);
 }
@@ -344,16 +349,16 @@
   font: 500 20px/1.4 var(--sans);
   letter-spacing: -.02em;
 }
-.earlier-news > summary {
+:is(.earlier-news, .member-directory) > summary {
   width: fit-content;
   padding: 12px 4px 12px 0;
   cursor: pointer;
   font-size: 15px;
   font-weight: 500;
 }
-.earlier-news > summary::marker { color: var(--accent); }
-.earlier-news > summary:hover { color: var(--accent); }
-.earlier-news > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:is(.earlier-news, .member-directory) > summary::marker { color: var(--accent); }
+:is(.earlier-news, .member-directory) > summary:hover { color: var(--accent); }
+:is(.earlier-news, .member-directory) > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .news-year { margin-top: 32px; }
 .news-year:first-child { margin-top: 8px; }
 .news-year-heading {
